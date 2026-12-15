@@ -1,0 +1,15 @@
+# Render Blueprint for the API only (free plan). The React app is deployed on Vercel.
+services:
+  - type: web
+    name: paperwork-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CORS_ORIGIN
+        sync: false   # set to your Vercel URL, e.g. https://paperwork.vercel.app
